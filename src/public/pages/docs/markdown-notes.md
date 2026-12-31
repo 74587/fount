@@ -46,4 +46,6 @@ CommonMark flanking assumes space-delimited text; a delimiter run closed by full
 
 ## no-cors proxy
 
-Authenticated streaming proxy (`/api/no-cors`) for embeds / OG. Forwards Range / conditional / Content-Type; inject upstream Cookie/Authorization via `No-Cors-*` prefix. `X-No-Cors-Final-Url` after redirects.
+Use authenticated `fetch('/api/no-cors?url=…')` for embed previews and Open Graph metadata. The proxy rejects document loads and checks for public HTTP(S) addresses on every hop. GET and HEAD follow up to five redirects and report the final URL in `X-No-Cors-Final-Url` when it changes. Other methods return redirects directly.
+
+Range, conditional headers and Content-Type are preserved. Credentials supplied via `No-Cors-Cookie` and `No-Cors-Authorization` are dropped on cross-origin redirects. Responses discard upstream cookies and enforce CSP sandbox, nosniff and frame denial.
